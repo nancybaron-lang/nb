@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MISIÓN SSM (con sonido)</title>
+<style>
+ :root{
+   --bg:#0f172a; --primary:#2563eb; --muted:#64748b; --card:#f8fafc;
+ }
+ *{box-sizing:border-box}
+ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:#e5e7eb;color:#111827}
+ header{background:var(--bg);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center}
+ header h1{margin:0;font-size:18px}
+ #progress{height:10px;background:#334155;border-radius:6px;width:240px;overflow:hidden;margin-left:auto}
+ #progress>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#60a5fa)}
+ main{max-width:1100px;margin:22px auto;padding:0 16px}
+ .scene{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.08);margin-bottom:20px}
+ .hidden{display:none}
+ .row{display:flex;gap:16px;flex-wrap:wrap}
+ .col{flex:1 1 280px}
+ .btn{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+ .btn.secondary{background:#475569}
+ .btn.ghost{background:transparent;border:2px solid #94a3b8;color:#e2e8f0}
+ .chips{display:flex;gap:8px;flex-wrap:wrap}
+ .chip{background:#e2e8f0;color:#0f172a;padding:8px 10px;border-radius:100px;font-size:14px;cursor:grab}
+ .panel{background:var(--card);border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+ .characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+ .card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+ .avatar{width:100%;height:140px;border-radius:10px;background:linear-gradient(135deg,#dbeafe,#f1f5f9);display:flex;align-items:center;justify-content:center}
+ .avatar svg{width:100px;height:100px}
+ .stage-title{display:flex;align-items:center;gap:8px}
+ .stage-badge{background:#dbeafe;color:#1e3a8a;padding:3px 8px;border-radius:999px;font-weight:700}
+ .droppable{min-height:120px;background:#f1f5f9;border:2px dashed #94a3b8;border-radius:10px;padding:10px}
+ .droppable.filled{border-color:#22c55e;background:#ecfdf5}
+ .list-sort{display:flex;gap:8px;flex-wrap:wrap}
+ .list-sort .item{background:#e2e8f0;padding:8px 12px;border-radius:8px;cursor:grab}
+ .status{padding:10px 12px;border-radius:8px;font-weight:600}
+ .status.ok{background:#ecfdf5;color:#065f46}
+ .status.warn{background:#fffbeb;color:#92400e}
+ .status.err{background:#fef2f2;color:#991b1b}
+ .foot{display:flex;justify-content:space-between;margin-top:14px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+ textarea,input[type="text"],input[type="date"]{width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff}
+ .small{font-size:12px;color:#475569}
+ .toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid #64748b;color:#e2e8f0;cursor:pointer}
+ .toggle input{accent-color:#22c55e}
+ .kbd{font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>MISIÓN SSM: Rescatemos la Organización XYZ</h1>
+  <div id="progress"><span></span></div>
+  <label class="toggle"><input type="checkbox" id="fx-toggle" checked>Sonidos</label>
+  <label class="toggle"><input type="checkbox" id="music-toggle">Música</label>
+  <button class="btn ghost" id="btn-reset">Reiniciar</button>
+  <button class="btn secondary" id="btn-export">Exportar evidencia</button>
+</header>
+<main>
+  <section class="scene" id="scene-intro">
+    <h2>Bienvenida</h2>
+    <p>Tu misión es aplicar las <strong>7 etapas de la Metodología de Sistemas Blandos (SSM)</strong> para ayudar a la Organización XYZ a mejorar su situación.</p>
+    <div class="panel"><span class="kbd">Tip</span> Puedes avanzar con el botón <em>Continuar</em> y descargar tu evidencia al final.</div>
+    <div class="foot"><span></span><button class="btn nav" data-next="scene-characters">Comenzar</button></div>
+  </section>
+
+  <section class="scene hidden" id="scene-characters">
+    <h2>Equipo de la misión</h2>
+    <div class="characters">
+      <div class="card"><div class="avatar">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Lina"><circle cx="50" cy="50" r="48" fill="#fde68a" stroke="#0f172a" stroke-width="2"/><rect x="20" y="60" width="60" height="30" rx="8" fill="#f59e0b"/></svg>
+      </div><h3>Lina Diagnóstica</h3><p class="small">Situación no estructurada & expresión.</p></div>
+      <div class="card"><div class="avatar">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Katz"><circle cx="50" cy="50" r="48" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/><rect x="20" y="60" width="60" height="30" rx="8" fill="#38bdf8"/></svg>
+      </div><h3>Dr. Katz</h3><p class="small">CATWOE & modelo conceptual.</p></div>
+      <div class="card"><div class="avatar">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Tomás"><circle cx="50" cy="50" r="48" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/><rect x="20" y="60" width="60" height="30" rx="8" fill="#22c55e"/></svg>
+      </div><h3>Tomás Terreno</h3><p class="small">Comparación realidad vs. modelo.</p></div>
+      <div class="card"><div class="avatar">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Sara"><circle cx="50" cy="50" r="48" fill="#fecaca" stroke="#0f172a" stroke-width="2"/><rect x="20" y="60" width="60" height="30" rx="8" fill="#ef4444"/></svg>
+      </div><h3>Sara Solución</h3><p class="small">Cambios y plan de acción.</p></div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="scene-intro">Volver</button><button class="btn nav" data-next="stage1">Ir a la Etapa 1</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage1">
+    <div class="stage-title"><span class="stage-badge">Etapa 1</span><h2>Situación no estructurada</h2></div>
+    <p><strong>Lina:</strong> Selecciona <u>tres pistas</u> importantes.</p>
+    <div class="grid">
+      <div class="panel"><h4>Testimonios</h4><div id="s1-pool" class="chips"></div></div>
+      <div class="panel"><h4>Mis pistas</h4><div id="s1-picked" class="chips droppable"></div><p class="small">Elige 3 para continuar.</p></div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="scene-characters">Atrás</button><button class="btn nav" id="s1-next" disabled data-next="stage2">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage2">
+    <div class="stage-title"><span class="stage-badge">Etapa 2</span><h2>Situación expresada</h2></div>
+    <p>Arrastra las ideas a <em>Actores, Procesos, Dolores, Recursos</em>.</p>
+    <div class="grid">
+      <div class="panel"><h4>Ideas</h4><div id="s2-pool" class="chips"></div></div>
+      <div class="panel">
+        <div class="row">
+          <div class="col"><h4>Actores</h4><div class="droppable" id="b-Actores"></div></div>
+          <div class="col"><h4>Procesos</h4><div class="droppable" id="b-Procesos"></div></div>
+          <div class="col"><h4>Dolores</h4><div class="droppable" id="b-Dolores"></div></div>
+          <div class="col"><h4>Recursos</h4><div class="droppable" id="b-Recursos"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage1">Atrás</button><button class="btn nav" id="s2-next" disabled data-next="stage3">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage3">
+    <div class="stage-title"><span class="stage-badge">Etapa 3</span><h2>CATWOE</h2></div>
+    <p><strong>Dr. Katz:</strong> Empareja concepto con su definición.</p>
+    <div class="grid">
+      <div class="panel"><h4>Conceptos</h4><div id="cat-con" class="chips"></div></div>
+      <div class="panel"><h4>Definiciones</h4><div id="cat-tg" class="grid"></div></div>
+    </div>
+    <div id="cat-status" class="status warn">Aún incompleto</div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage2">Atrás</button><button class="btn nav" id="s3-next" disabled data-next="stage4">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage4">
+    <div class="stage-title"><span class="stage-badge">Etapa 4</span><h2>Modelo conceptual</h2></div>
+    <p>Ordena los pasos del sistema ideal.</p>
+    <div class="panel"><div id="model-list" class="list-sort"></div></div>
+    <div id="model-status" class="status warn">Arrastra para ordenar</div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage3">Atrás</button><button class="btn nav" id="s4-next" disabled data-next="stage5">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage5">
+    <div class="stage-title"><span class="stage-badge">Etapa 5</span><h2>Comparación</h2></div>
+    <p>Clasifica las brechas y justifica.</p>
+    <div class="grid">
+      <div class="panel"><h4>Brechas</h4><div id="gaps-pool" class="chips"></div></div>
+      <div class="panel">
+        <div class="row">
+          <div class="col"><h4>Aceptable</h4><div class="droppable" id="g-Aceptable"></div></div>
+          <div class="col"><h4>Negociable</h4><div class="droppable" id="g-Negociable"></div></div>
+          <div class="col"><h4>Crítica</h4><div class="droppable" id="g-Crítica"></div></div>
+        </div>
+        <label>Justificación<textarea id="gaps-notes" rows="3" placeholder="¿Por qué?"></textarea></label>
+      </div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage4">Atrás</button><button class="btn nav" id="s5-next" disabled data-next="stage6">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage6">
+    <div class="stage-title"><span class="stage-badge">Etapa 6</span><h2>Cambios deseables y factibles</h2></div>
+    <div class="grid">
+      <div class="panel">
+        <label>Propuesta<textarea id="change-proposal" rows="4" placeholder="Ej.: Reuniones quincenales con indicadores visibles."></textarea></label>
+        <button class="btn" id="btn-eval">Evaluar propuesta</button>
+        <div id="eval-result" class="status warn" style="margin-top:10px">En espera de evaluación</div>
+      </div>
+      <div class="panel">
+        <h4>Criterios automáticos</h4>
+        <ul>
+          <li>Deseable si menciona <em>personas, usuarios, satisfacción</em>.</li>
+          <li>Factible si incluye <em>recursos, responsable, tiempo, indicador/KPI</em>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage5">Atrás</button><button class="btn nav" id="s6-next" disabled data-next="stage7">Continuar</button></div>
+  </section>
+
+  <section class="scene hidden" id="stage7">
+    <div class="stage-title"><span class="stage-badge">Etapa 7</span><h2>Plan de acción</h2></div>
+    <div class="panel">
+      <table id="plan-table" style="width:100%;border-collapse:separate;border-spacing:0 8px">
+        <thead><tr><th>#</th><th>Actividad</th><th>Responsable</th><th>Plazo</th><th>Indicador</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <div class="col"><input type="text" id="plan-act" placeholder="Actividad"/></div>
+        <div class="col">
+          <select id="plan-resp" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px">
+            <option>Lina Diagnóstica</option>
+            <option>Dr. Katz</option>
+            <option>Tomás Terreno</option>
+            <option>Sara Solución</option>
+          </select>
+        </div>
+        <div class="col"><input type="date" id="plan-date"/></div>
+        <div class="col"><input type="text" id="plan-kpi" placeholder="Indicador (%, NPS, etc.)"/></div>
+        <div class="col" style="align-self:end"><button class="btn" id="plan-add">Agregar</button></div>
+      </div>
+    </div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage6">Atrás</button><button class="btn nav" id="btn-finish" disabled data-next="scene-final">Finalizar misión</button></div>
+  </section>
+
+  <section class="scene hidden" id="scene-final">
+    <h2>¡Misión cumplida!</h2>
+    <p>Puedes descargar tu evidencia con el botón <strong>Exportar evidencia</strong> en la parte superior.</p>
+    <div class="panel"><h4>Resumen</h4><div id="summary"></div></div>
+    <div class="foot"><button class="btn secondary nav" data-prev="stage7">Atrás</button><span></span></div>
+  </section>
+</main>
+
+<script>
+// ====== AUDIO MANAGER (WebAudio) ======
+const AudioMgr = (function(){
+  let ctx; let masterGain; let musicGain; let fxGain; let musicTimer; let musicOn=false; let fxOn=true; 
+  function ensure(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); masterGain=ctx.createGain(); masterGain.gain.value=0.5; masterGain.connect(ctx.destination); musicGain=ctx.createGain(); musicGain.gain.value=0.25; musicGain.connect(masterGain); fxGain=ctx.createGain(); fxGain.gain.value=0.6; fxGain.connect(masterGain);} }
+  function beep(freq=880, dur=0.08, type='sine'){ if(!fxOn) return; ensure(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.type=type; o.frequency.value=freq; o.connect(g); g.connect(fxGain); g.gain.setValueAtTime(0.001, ctx.currentTime); g.gain.linearRampToValueAtTime(0.5, ctx.currentTime+0.01); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+dur); o.start(); o.stop(ctx.currentTime+dur+0.02); }
+  function success(){ beep(880,0.07,'triangle'); setTimeout(()=>beep(1320,0.07,'triangle'),90); }
+  function error(){ beep(220,0.12,'sawtooth'); setTimeout(()=>beep(180,0.12,'sawtooth'),90); }
+  function click(){ beep(660,0.04,'square'); }
+  function startMusic(){ ensure(); if(musicOn) return; musicOn=true; const scale=[0,2,4,7,9]; // pentatónica mayor
+    const base=220; const sec=0.5; let step=0; function loop(){ if(!musicOn) return; const t=ctx.currentTime; // arpegio simple + bajo
+      for(let i=0;i<4;i++){ const o=ctx.createOscillator(); const g=ctx.createGain(); const note=base*Math.pow(2,(scale[(step+i)%scale.length])/12); o.type='sine'; o.frequency.value=note; g.gain.value=0.0; o.connect(g); g.connect(musicGain); o.start(t+i*sec); g.gain.setValueAtTime(0.0001,t+i*sec); g.gain.linearRampToValueAtTime(0.18,t+i*sec+0.05); g.gain.exponentialRampToValueAtTime(0.001,t+i*sec+sec*0.9); o.stop(t+i*sec+sec); }
+      // bajo
+      const ob=ctx.createOscillator(); const gb=ctx.createGain(); ob.type='triangle'; ob.frequency.value=base/2; ob.connect(gb); gb.connect(musicGain); ob.start(t); gb.gain.setValueAtTime(0.0001,t); gb.gain.linearRampToValueAtTime(0.08,t+0.05); gb.gain.exponentialRampToValueAtTime(0.0001,t+sec*0.9); ob.stop(t+sec);
+      step=(step+1)%scale.length; musicTimer=setTimeout(loop, sec*1000);
+    } loop(); }
+  function stopMusic(){ musicOn=false; if(musicTimer) clearTimeout(musicTimer); }
+  function setMusic(on){ on?startMusic():stopMusic(); }
+  function setFx(on){ fxOn=on; }
+  return {success,error,click,setMusic,setFx};
+})();
+
+// ====== GAME LOGIC ======
+(function(){
+  const scenes=['scene-intro','scene-characters','stage1','stage2','stage3','stage4','stage5','stage6','stage7','scene-final'];
+  function show(id){ document.querySelectorAll('.scene').forEach(s=>s.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); updateProgress(); }
+  function updateProgress(){ const idx=scenes.findIndex(s=>!document.getElementById(s).classList.contains('hidden')); const pct=Math.max(0,Math.min(100,Math.round((idx)/(scenes.length-1)*100))); document.querySelector('#progress>span').style.width=pct+'%'; }
+  function chip(text){ const el=document.createElement('span'); el.className='chip'; el.textContent=text; el.draggable=true; el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',text);}); return el; }
+  function makeDrop(el, onDrop){ el.addEventListener('dragover', e=>{e.preventDefault();}); el.addEventListener('drop', e=>{e.preventDefault(); onDrop(e.dataTransfer.getData('text/plain'), el);}); }
+
+  document.addEventListener('click', (e)=>{ const b=e.target.closest('.nav, #btn-reset, #btn-export, #btn-eval, #plan-add, [data-del]'); if(!b) return; AudioMgr.click(); });
+
+  // toggles
+  document.getElementById('fx-toggle').addEventListener('change', (e)=> AudioMgr.setFx(e.target.checked));
+  document.getElementById('music-toggle').addEventListener('change', (e)=> AudioMgr.setMusic(e.target.checked));
+
+  // nav
+  document.addEventListener('click', (e)=>{ const btn=e.target.closest('button'); if(!btn) return; if(btn.dataset.next){ show(btn.dataset.next);} if(btn.dataset.prev){ show(btn.dataset.prev);} });
+  document.getElementById('btn-reset').addEventListener('click', ()=> location.reload());
+
+  // export
+  document.getElementById('btn-export').addEventListener('click', ()=>{
+    const payload={fecha:new Date().toISOString(), picks, map, catwoe, modelOrder:steps, gaps, gapsNotes:document.getElementById('gaps-notes').value, change:document.getElementById('change-proposal').value, plan};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})); const a=document.createElement('a'); a.href=url; a.download='evidencia_mision_ssm.json'; a.click(); URL.revokeObjectURL(url);
+  });
+
+  // Stage 1
+  const testimonios=['Informes duplicados en dos sistemas','Soporte sin prioridades claras','Usuarios piden claridad en tiempos','Reuniones largas sin decisiones','No hay repositorio único','Alta rotación en operativos'];
+  const s1Pool=document.getElementById('s1-pool'); const s1Picked=document.getElementById('s1-picked'); const s1Next=document.getElementById('s1-next');
+  testimonios.forEach(t=> s1Pool.appendChild(chip(t)) );
+  let picks=[]; makeDrop(s1Picked, (t, el)=>{ if(!picks.includes(t)){ picks.push(t); el.appendChild(chip(t)); } if(picks.length>=3){ s1Next.disabled=false; el.classList.add('filled'); AudioMgr.success(); }});
+
+  // Stage 2
+  const ideas=['Clientes','Docentes','Estudiantes','Atención de solicitudes','Entrega de informes','Capacitación','Retrasos','Errores de comunicación','Falta de retroalimentación','Plataforma','Tiempo','Presupuesto'];
+  const s2Pool=document.getElementById('s2-pool'); ideas.forEach(i=> s2Pool.appendChild(chip(i)) );
+  const map={Actores:[],Procesos:[],Dolores:[],Recursos:[]};
+  ['Actores','Procesos','Dolores','Recursos'].forEach(b=>{ const el=document.getElementById('b-'+b); makeDrop(el,(t,target)=>{ if(!map[b].includes(t)){ map[b].push(t); target.appendChild(chip(t)); } const total=Object.values(map).reduce((a,c)=>a+c.length,0); if(total>=6){ document.getElementById('s2-next').disabled=false; target.classList.add('filled'); AudioMgr.success(); } }); });
+
+  // Stage 3 CATWOE
+  const defs={'Clientes (C)':'Quién recibe el beneficio del sistema','Actores (A)':'Quién realiza las actividades del sistema','Transformación (T)':'Cambio que convierte entradas en salidas','Weltanschauung (W)':'Visión del mundo que da sentido al sistema','Dueño (O)':'Quien puede detener o cambiar el sistema','Entorno (E)':'Restricciones y condiciones externas'};
+  const catCon=document.getElementById('cat-con'); const catTg=document.getElementById('cat-tg'); const catStatus=document.getElementById('cat-status'); Object.keys(defs).forEach(k=> catCon.appendChild(chip(k)) );
+  const catwoe={}; Object.entries(defs).forEach(([k,v])=>{ const box=document.createElement('div'); box.className='panel'; const slot=document.createElement('div'); slot.className='droppable'; slot.dataset.key=k; slot.style.minHeight='46px'; box.innerHTML='<strong>'+v+'</strong>'; box.appendChild(slot); catTg.appendChild(box); makeDrop(slot,(t,target)=>{ catwoe[target.dataset.key]=t; target.innerHTML=''; target.appendChild(chip(t)); const ok=Object.entries(catwoe).filter(([kk,vv])=>kk===vv).length; const total=Object.keys(defs).length; if(ok===total){ catStatus.textContent='¡Correcto!'; catStatus.className='status ok'; document.getElementById('s3-next').disabled=false; AudioMgr.success(); } else { catStatus.textContent='Progreso: '+ok+'/'+total; catStatus.className='status warn'; } }); });
+
+  // Stage 4 ordenar
+  let steps=['Retroalimentación','Medición','Salida','Proceso','Entrada','Mejora continua'];
+  const correct=['Entrada','Proceso','Salida','Medición','Retroalimentación','Mejora continua'];
+  const list=document.getElementById('model-list'); function renderSort(){ list.innerHTML=''; steps.forEach((st,idx)=>{ const el=document.createElement('div'); el.className='item'; el.textContent=st; el.draggable=true; el.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', idx);}); el.addEventListener('dragover', e=>e.preventDefault()); el.addEventListener('drop', e=>{ e.preventDefault(); const from=+e.dataTransfer.getData('text/plain'); const it=steps.splice(from,1)[0]; steps.splice(idx,0,it); renderSort(); check(); }); list.appendChild(el); }); }
+  function check(){ const ok=steps.every((v,i)=>v===correct[i]); const st=document.getElementById('model-status'); st.textContent= ok? '¡Modelo correcto!' : 'Sigue ordenando…'; st.className='status '+(ok? 'ok':'warn'); document.getElementById('s4-next').disabled=!ok; if(ok) AudioMgr.success(); }
+  renderSort(); check();
+
+  // Stage 5
+  const gapsPool=document.getElementById('gaps-pool'); const gaps={Aceptable:[],Negociable:[],Crítica:[]}; ['No hay KPIs definidos','Capacitación irregular','Duplicidad de registros','Baja satisfacción de usuarios','Tiempo de respuesta variable','Poca coordinación entre áreas','Falta de presupuesto','Herramientas desactualizadas'].forEach(g=>gapsPool.appendChild(chip(g)) );
+  ['Aceptable','Negociable','Crítica'].forEach(b=>{ const el=document.getElementById('g-'+b); makeDrop(el,(t,target)=>{ if(!gaps[b].includes(t)){ gaps[b].push(t); target.appendChild(chip(t)); } target.classList.add('filled'); maybeEnableS5(); }); });
+  function maybeEnableS5(){ const placed=gaps.Aceptable.length+gaps.Negociable.length+gaps.Crítica.length; const okText=document.getElementById('gaps-notes').value.trim().length>=10; const btn=document.getElementById('s5-next'); btn.disabled= !(placed>=4 && okText); if(!btn.disabled) AudioMgr.success(); }
+  document.getElementById('gaps-notes').addEventListener('input', maybeEnableS5);
+
+  // Stage 6
+  const positive=['personas','usuarios','equipo','satisfacción','bienestar','comunidad']; const feasible=['recursos','presupuesto','responsable','tiempo','semanal','mensual','indicador','kpi'];
+  document.getElementById('btn-eval').addEventListener('click', ()=>{ const t=document.getElementById('change-proposal').value.toLowerCase(); const des=positive.some(k=>t.includes(k)); const fac=feasible.some(k=>t.includes(k)); const box=document.getElementById('eval-result'); const btn=document.getElementById('s6-next'); if(des && fac){ box.textContent='¡Deseable y factible!'; box.className='status ok'; btn.disabled=false; AudioMgr.success(); } else if(des || fac){ box.textContent='Parcial: refuerza lo faltante.'; box.className='status warn'; btn.disabled=false; } else { box.textContent='Aún débil: agrega impacto y viabilidad.'; box.className='status err'; btn.disabled=true; AudioMgr.error(); } });
+
+  // Stage 7 plan
+  const tbody=document.querySelector('#plan-table tbody'); let plan=[]; document.getElementById('plan-add').addEventListener('click', ()=>{ const act=document.getElementById('plan-act').value.trim(); const resp=document.getElementById('plan-resp').value; const date=document.getElementById('plan-date').value; const kpi=document.getElementById('plan-kpi').value.trim(); if(!act||!resp||!date||!kpi){ AudioMgr.error(); return;} plan.push({act,resp,date,kpi}); renderPlan(); document.getElementById('plan-act').value=''; document.getElementById('plan-kpi').value=''; AudioMgr.success(); });
+  function renderPlan(){ tbody.innerHTML=''; plan.forEach((r,i)=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${i+1}</td><td>${r.act}</td><td>${r.resp}</td><td>${r.date}</td><td>${r.kpi}</td><td><button class='btn ghost' data-del='${i}'>Eliminar</button></td>`; tbody.appendChild(tr); }); document.getElementById('btn-finish').disabled=plan.length<2; }
+  tbody.addEventListener('click', (e)=>{ const i=e.target.getAttribute('data-del'); if(i==null) return; plan.splice(+i,1); renderPlan(); });
+
+  // Finalizar
+  document.getElementById('btn-finish').addEventListener('click', ()=>{ const s=document.getElementById('summary'); s.innerHTML=`<p><strong>Pistas:</strong> ${picks.join(', ')}</p>`+`<p><strong>Mapa:</strong> Actores(${map.Actores.join(' | ')}), Procesos(${map.Procesos.join(' | ')}), Dolores(${map.Dolores.join(' | ')}), Recursos(${map.Recursos.join(' | ')})</p>`; show('scene-final'); AudioMgr.success(); });
+
+})();
+</script>
+</body>
+</html>
